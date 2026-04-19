@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIT Pune — CampusConnect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== PUBLIC CAMPUS SELECTOR (replaces login for students) ===== -->
+<div id="loginScreen" class="screen active">
+  <div class="login-bg">
+    <div class="floating-shapes">
+      <div class="shape s1"></div><div class="shape s2"></div>
+      <div class="shape s3"></div><div class="shape s4"></div>
+    </div>
+    <div class="login-container">
+      <div class="login-header">
+        <div class="logo" style="background:white;border-radius:12px;padding:12px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+          <img src="vit-logo.svg" alt="VIT Logo" style="width:80px;height:80px;object-fit:contain;">
+        </div>
+        <h1>VIT Pune</h1>
+        <p class="inst-name">Vishwakarma Institute of Technology</p>
+        <p style="color:var(--text3);font-size:12px;margin-top:4px">CampusConnect · Faculty Finder</p>
+      </div>
+
+      <div class="campus-selector-row" style="margin-bottom:24px">
+        <span class="campus-label">Select Campus:</span>
+        <div class="campus-pills">
+          <span class="campus-pill active" onclick="selectLoginCampus('Kondhwa',this)">Kondhwa</span>
+          <span class="campus-pill" onclick="selectLoginCampus('Bibwewadi',this)">Bibwewadi</span>
+        </div>
+      </div>
+
+      <button class="login-btn" onclick="enterAsPublic()" style="margin-bottom:16px">
+        View Faculty Schedule →
+      </button>
+
+      <div class="faculty-login-link">
+        <span>Faculty / Teacher?</span>
+        <button onclick="showFacultyLogin()" class="fac-login-toggle">Login to manage your schedule →</button>
+      </div>
+
+      <!-- Faculty login — hidden by default -->
+      <div id="facultyLoginPanel" class="hidden" style="margin-top:20px;border-top:1px solid var(--border);padding-top:20px">
+        <div class="guest-accounts">
+          <p class="guest-label">⚡ Quick Login</p>
+          <div class="guest-cards faculty-guests">
+            <div class="guest-card" onclick="fillGuest('sampada.dravid@vit.edu','svd123')">
+              <span class="g-avatar">👩‍🔬</span>
+              <div><strong>Dr. Sampada Dravid</strong><small>sampada.dravid@vit.edu</small></div>
+            </div>
+            <div class="guest-card" onclick="fillGuest('rajkumar.bhagat@vit.edu','rkb123')">
+              <span class="g-avatar">👨‍🔧</span>
+              <div><strong>Mr. Rajkumar Bhagat</strong><small>rajkumar.bhagat@vit.edu</small></div>
+            </div>
+            <div class="guest-card" onclick="fillGuest('satish.chinchanikar@vit.edu','ssc123')">
+              <span class="g-avatar">⚙️</span>
+              <div><strong>Dr. Satish Chinchanikar</strong><small>satish.chinchanikar@vit.edu</small></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Login Form -->
+        <div id="loginForm">
+          <div class="form-group">
+            <label>VIT Email</label>
+            <input type="email" id="fUsername" placeholder="name@vit.edu" />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="fPassword" placeholder="Password" />
+          </div>
+          <button class="login-btn faculty-btn" onclick="login('faculty')">Login →</button>
+          <div style="text-align:center;margin-top:10px">
+            <button onclick="showForgotPassword()" style="background:none;border:none;color:var(--text2);font-size:12px;cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:2px">Forgot password?</button>
+          </div>
+          <div style="text-align:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+            <span style="color:var(--text2);font-size:12px">New faculty member?</span>
+            <button onclick="showRegisterForm()" style="background:none;border:none;color:#a5b4fc;font-size:12px;cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:2px;margin-left:4px">Register here</button>
+          </div>
+        </div>
+
+        <!-- Registration Form -->
+        <div id="registerForm" class="hidden">
+          <h3 style="font-size:15px;font-weight:700;margin-bottom:16px;color:var(--text)">👤 New Faculty Registration</h3>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="regName" placeholder="Dr. John Doe" />
+          </div>
+          <div class="form-group">
+            <label>VIT Email</label>
+            <input type="email" id="regEmail" placeholder="john.doe@vit.edu" />
+          </div>
+          <div class="form-group">
+            <label>Department</label>
+            <input type="text" id="regDept" placeholder="Mechanical Engineering" />
+          </div>
+          <div class="form-group">
+            <label>Subject / Course</label>
+            <input type="text" id="regSubject" placeholder="ME2301 Engineering Materials" />
+          </div>
+          <div class="form-group">
+            <label>Campus</label>
+            <select id="regCampus">
+              <option value="Kondhwa">Kondhwa</option>
+              <option value="Bibwewadi">Bibwewadi</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="regPassword" placeholder="Min 6 characters" />
+          </div>
+          <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" id="regConfirmPassword" placeholder="Repeat password" />
+          </div>
+          <button class="login-btn faculty-btn" onclick="registerFaculty()">Register →</button>
+          <div style="text-align:center;margin-top:10px">
+            <button onclick="showLoginForm()" style="background:none;border:none;color:var(--text2);font-size:12px;cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:2px">Back to Login</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="loginError" class="login-error hidden"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="appScreen" class="screen">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="nav-brand-icon" style="background:white;border-radius:6px;padding:4px;display:flex;align-items:center;justify-content:center;">
+        <img src="vit-logo.svg" alt="VIT Logo" style="width:28px;height:28px;object-fit:contain;">
+      </div>
+      VIT Pune
+    </div>
+    <div class="nav-links">
+      <button class="nav-btn active" onclick="showPage('home')">Home</button>
+      <button class="nav-btn" onclick="showPage('faculty')">Faculty</button>
+      <button class="nav-btn" onclick="showPage('map')">Campus Map</button>
+      <button class="nav-btn faculty-only hidden" onclick="showPage('edit')">My Schedule</button>
+    </div>
+    <div class="nav-user">
+      <span id="navCampusBadge" class="nav-campus-badge">Kondhwa Campus</span>
+      <!-- Shown only when faculty is logged in -->
+      <div id="navFacultyBadge" class="nav-user-badge hidden">
+        <div class="nav-user-dot"></div>
+        <span id="navUserName"></span>
+      </div>
+      <button id="navSignOutBtn" class="logout-btn hidden" onclick="logout()">Sign out</button>
+      <!-- Shown when no faculty session -->
+      <button id="navFacultyLoginBtn" class="fac-nav-login-btn" onclick="goToFacultyLogin()">Faculty Login</button>
+    </div>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <div id="homePage" class="page active">
+    <div class="hero">
+      <div class="hero-content">
+        <h1 id="heroGreeting">Welcome back, <span>CampusConnect</span></h1>
+        <p>Find any VIT faculty member, check their timetable, and navigate to their cabin — Division SY-ME-E, Kondhwa Campus.</p>
+        <div class="hero-stats">
+          <div class="stat-card"><span class="stat-num">8</span><span>Faculty</span></div>
+          <div class="stat-card"><span class="stat-num">5</span><span>Blocks</span></div>
+          <div class="stat-card"><span class="stat-num">2</span><span>Campuses</span></div>
+        </div>
+      </div>
+      <div class="hero-illustration">🏫</div>
+    </div>
+
+    <div class="today-section">
+      <div class="section-title">Today's Faculty Availability</div>
+      <p class="section-sub" id="todayLabel"></p>
+      <!-- Live Now banner — shown only for students when a class is ongoing -->
+      <div id="liveNowSection" style="display:none;margin-bottom:24px"></div>
+      <div id="todayCards" class="today-grid"></div>
+    </div>
+
+    <div class="quick-search">
+      <div class="section-title">Quick Search</div>
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="quickSearch" placeholder="Search faculty by name or department..." oninput="quickSearchFn()" />
+      </div>
+      <div id="quickResults" class="quick-results"></div>
+    </div>
+  </div>
+
+  <!-- FACULTY DIRECTORY PAGE -->
+  <div id="facultyPage" class="page">
+      <div class="page-header">
+        <h2>👥 Faculty Directory — SY-ME-E</h2>
+        <div class="filter-bar">
+          <input type="text" id="facultySearch" placeholder="Search by name, code or subject..." oninput="filterFaculty()" />
+          <select id="deptFilter" onchange="filterFaculty()">
+            <option value="">All Departments</option>
+            <option>Mechanical Engineering</option>
+          </select>
+        </div>
+      </div>
+    <div id="facultyGrid" class="faculty-grid"></div>
+  </div>
+
+  <!-- CAMPUS MAP PAGE -->
+  <div id="mapPage" class="page">
+    <div class="page-header">
+      <h2>🗺️ Campus Map</h2>
+      <p>Click on a building to see faculty in that block</p>
+    </div>
+    <div class="map-layout">
+      <div class="map-container">
+        <div class="campus-map" id="campusMap">
+          <div class="map-title" style="display:flex;align-items:center;justify-content:center;gap:6px;">
+            <span style="background:white;border-radius:4px;padding:2px 4px;display:inline-flex;align-items:center;">
+              <img src="vit-logo.svg" alt="VIT" style="width:18px;height:18px;object-fit:contain;">
+            </span>
+            VIT Pune — Kondhwa Campus
+          </div>
+          
+          <!-- Horizontal road at top -->
+          <div class="map-road h-road" style="top:16%;height:5%;background:#94a3b8;border:1px solid #64748b;border-radius:4px"></div>
+          
+          <!-- Horizontal road in middle -->
+          <div class="map-road h-road" style="top:50%;height:5%;background:#94a3b8;border:1px solid #64748b;border-radius:4px"></div>
+          
+          <!-- Vertical road on right -->
+          <div class="map-road v-road" style="left:80%;width:4%;top:16%;height:80%;background:#94a3b8;border:1px solid #64748b;border-radius:4px"></div>
+          
+          <!-- Vertical road on left (between Workshop/Canteen and D) -->
+          <div class="map-road v-road" style="left:17%;width:3%;top:5%;height:47%;background:#94a3b8;border:1px solid #64748b;border-radius:4px"></div>
+          
+          <!-- Entrance label with arrow -->
+          <div style="position:absolute;left:75%;top:52%;font-size:16px;color:#064e3b;font-weight:700;display:flex;align-items:center;gap:8px">
+            <span style="font-size:24px;color:#10b981">←</span> Entrance
+          </div>
+          
+          <!-- Buildings rendered by JS -->
+        </div>
+        <div class="map-legend">
+          <h4>VIT Kondhwa — Campus Layout</h4>
+          <div class="legend-item"><span class="legend-dot" style="background:#fca5a5"></span> W — Workshop</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#fde047"></span> Canteen Area</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#e2e8f0"></span> P — Parking Area</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#86efac"></span> D Building</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#7dd3fc"></span> C Building</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#c4b5fd"></span> B Building</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#fda4af"></span> CC — Stationary</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#a5b4fc"></span> A Building</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#fdba74"></span> E Building</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#86efac"></span> Playground</div>
+        </div>
+      </div>
+      <div class="map-sidebar">
+        <div id="mapSidebarContent">
+          <div class="map-placeholder">
+            <span>🏢</span>
+            <p>Click a building on the map to see faculty details</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FACULTY EDIT SCHEDULE PAGE -->
+  <div id="editPage" class="page">
+    <div class="page-header">
+      <h2>✏️ Manage My Schedule</h2>
+      <p>Update your location, cabin, and timetable</p>
+    </div>
+    <div id="editContent"></div>
+  </div>
+
+</div>
+
+<!-- OCR SCAN MODAL -->
+<div id="ocrModal" class="modal-overlay hidden">
+  <div class="modal-box ocr-modal-box">
+    <button class="modal-close" onclick="closeOcrModal()">✕</button>
+    <h3 style="margin-bottom:6px">📸 Scan Timetable Image</h3>
+    <p style="color:var(--text2);font-size:13px;margin-bottom:20px">Upload a photo or screenshot of your weekly timetable. We'll read it automatically.</p>
+
+    <div id="ocrDropZone" class="ocr-drop-zone" onclick="document.getElementById('ocrFileInput').click()" ondragover="ocrDragOver(event)" ondrop="ocrDrop(event)">
+      <div id="ocrDropContent">
+        <span style="font-size:48px">📷</span>
+        <p>Click to upload or drag & drop</p>
+        <small>PNG, JPG, JPEG, BMP, TIFF supported</small>
+      </div>
+      <input type="file" id="ocrFileInput" accept="image/*" style="display:none" onchange="ocrFileSelected(event)" />
+    </div>
+
+    <div id="ocrPreviewArea" class="hidden">
+      <img id="ocrPreviewImg" style="max-width:100%;border-radius:10px;margin-bottom:16px;border:1px solid var(--border)" />
+    </div>
+
+    <div id="ocrProgress" class="hidden">
+      <div class="ocr-progress-bar"><div id="ocrProgressFill" class="ocr-progress-fill"></div></div>
+      <p id="ocrStatusText" style="font-size:13px;color:var(--text2);margin-top:8px;text-align:center">Initializing OCR engine...</p>
+    </div>
+
+    <div id="ocrResult" class="hidden">
+      <div class="ocr-result-header">
+        <span id="ocrResultIcon">✅</span>
+        <span id="ocrResultMsg"></span>
+      </div>
+      <div id="ocrParsedPreview" class="ocr-parsed-preview"></div>
+      <div style="display:flex;gap:10px;margin-top:16px">
+        <button class="save-sched-btn" onclick="applyOcrSchedule()">✅ Apply to My Schedule</button>
+        <button class="add-slot-btn" onclick="resetOcrModal()">🔄 Try Another Image</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FORGOT PASSWORD MODAL -->
+<div id="forgotModal" class="modal-overlay hidden" onclick="closeForgotIfBg(event)">
+  <div class="modal-box" style="max-width:420px">
+    <button class="modal-close" onclick="closeForgotModal()">✕</button>
+
+    <!-- Step 1: Enter email -->
+    <div id="forgotStep1">
+      <h3 style="margin-bottom:6px">🔑 Reset Password</h3>
+      <p style="color:var(--text2);font-size:13px;margin-bottom:20px">Enter your registered VIT email address. We'll send you a link to reset your password.</p>
+      <div class="form-group">
+        <label>VIT Email Address</label>
+        <input type="email" id="forgotEmail" placeholder="name@vit.edu" />
+      </div>
+      <div id="forgotStep1Error" class="login-error hidden" style="margin-bottom:12px"></div>
+      <button class="login-btn faculty-btn" onclick="requestPasswordReset()">Send Reset Link →</button>
+    </div>
+
+    <!-- Step 2: Email sent confirmation -->
+    <div id="forgotStep2" class="hidden">
+      <h3 style="margin-bottom:6px">📧 Check Your Email</h3>
+      <p style="color:var(--text2);font-size:13px;margin-bottom:20px">If an account exists with <strong id="forgotEmailDisplay"></strong>, you will receive a password reset link shortly.</p>
+      <div style="background:var(--bg4);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:20px">
+        <p style="font-size:13px;color:var(--text2);line-height:1.6;margin:0">
+          ✉️ Check your inbox for an email from VIT Pune<br>
+          🔗 Click the reset link in the email<br>
+          ⏰ The link expires in 1 hour
+        </p>
+      </div>
+      <button class="login-btn faculty-btn" onclick="closeForgotModal()">Close</button>
+      <div style="text-align:center;margin-top:10px">
+        <button onclick="showForgotStep1()" style="background:none;border:none;color:#a5b4fc;font-size:12px;cursor:pointer;font-family:inherit;text-decoration:underline">Try a different email</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESET PASSWORD PAGE (shown when user clicks email link) -->
+<div id="resetPasswordScreen" class="screen">
+  <div class="login-bg">
+    <div class="floating-shapes">
+      <div class="shape s1"></div><div class="shape s2"></div>
+      <div class="shape s3"></div><div class="shape s4"></div>
+    </div>
+    <div class="login-container">
+      <div class="login-header">
+        <div class="logo" style="background:white;border-radius:12px;padding:12px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+          <img src="vit-logo.svg" alt="VIT Logo" style="width:80px;height:80px;object-fit:contain;">
+        </div>
+        <h1>Reset Your Password</h1>
+        <p class="inst-name">Vishwakarma Institute of Technology</p>
+      </div>
+
+      <div id="resetPasswordForm">
+        <h3 style="font-size:15px;font-weight:700;margin-bottom:16px;color:var(--text)">🔑 Set New Password</h3>
+        <div class="form-group">
+          <label>New Password</label>
+          <input type="password" id="resetNewPassword" placeholder="Min 6 characters" />
+        </div>
+        <div class="form-group">
+          <label>Confirm New Password</label>
+          <input type="password" id="resetConfirmPassword" placeholder="Repeat new password" />
+        </div>
+        <div id="resetError" class="login-error hidden"></div>
+        <button class="login-btn faculty-btn" onclick="submitPasswordReset()">Reset Password →</button>
+        <div style="text-align:center;margin-top:12px">
+          <button onclick="goToLogin()" style="background:none;border:none;color:var(--text2);font-size:12px;cursor:pointer;font-family:inherit;text-decoration:underline">Back to Login</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AI CHAT WIDGET -->
+<div id="aiChatBtn" class="ai-chat-fab" onclick="toggleChat()" title="Ask about faculty">
+  <span class="ai-fab-icon">🤖</span>
+  <span class="ai-fab-label">Ask AI</span>
+</div>
+
+<div id="aiChatPanel" class="ai-chat-panel hidden">
+  <div class="ai-chat-header">
+    <div class="ai-chat-title">
+      <span>🤖</span>
+      <div>
+        <div style="font-weight:700;font-size:14px">CampusConnect AI</div>
+        <div style="font-size:11px;color:var(--text2)">Ask about any faculty</div>
+      </div>
+    </div>
+    <button onclick="toggleChat()" class="ai-close-btn">✕</button>
+  </div>
+  <div id="aiMessages" class="ai-messages">
+    <div class="ai-msg bot">
+      <span class="ai-msg-avatar">🤖</span>
+      <div class="ai-msg-bubble">Hi! I can help you find faculty. Try asking:<br><br>
+        • <em>Where is Dr. Satish Chinchanikar now?</em><br>
+        • <em>When is SVD's next lecture?</em><br>
+        • <em>Who teaches Machine Design?</em><br>
+        • <em>What room is E403?</em>
+      </div>
+    </div>
+  </div>
+  <div class="ai-input-row">
+    <input type="text" id="aiInput" placeholder="Ask about faculty…" onkeydown="if(event.key==='Enter')sendAiMsg()" />
+    <button onclick="sendAiMsg()" class="ai-send-btn">➤</button>
+  </div>
+</div>
+
+<!-- FACULTY DETAIL MODAL -->
+<div id="facultyModal" class="modal-overlay hidden" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeFacultyModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast hidden"></div>
+
+<!-- OCR Engine -->
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="ocr.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>

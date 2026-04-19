@@ -1,0 +1,65 @@
+╔══════════════════════════════════════════════════════════════════╗
+║                                                                  ║
+║          VIT FACULTY FINDER - QUICK START GUIDE                  ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝
+
+📍 YOU ARE HERE: TechAccelarate folder
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 EASIEST WAY (1 Click):
+
+   1. Double-click: START-VIT-PROJECT.bat
+   2. Done! ✅
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 VS CODE WAY (From TechAccelarate folder):
+
+   Terminal 1 (Backend):
+   ┌────────────────────────────────────────┐
+   │ cd faculty-finder\backend              │
+   │ python start-backend.py                │
+   └────────────────────────────────────────┘
+
+   Terminal 2 (Frontend):
+   ┌────────────────────────────────────────┐
+   │ cd faculty-finder                      │
+   │ python start-frontend.py               │
+   └────────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 BETTER WAY (Open faculty-finder folder):
+
+   1. VS Code → File → Open Folder
+   2. Select: TechAccelarate\faculty-finder
+   3. Terminal 1: cd backend → python start-backend.py
+   4. Terminal 2: python start-frontend.py
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📱 ACCESS YOUR APP:
+
+   Frontend: http://localhost:8080
+   Backend:  http://localhost:8000
+   API Docs: http://localhost:8000/docs
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔑 DEMO LOGIN:
+
+   Email:    sampada.dravid@vit.edu
+   Password: svd123
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💡 RECOMMENDATION:
+
+   Use START-VIT-PROJECT.bat for quickest start!
+   Or open faculty-finder folder in VS Code for development.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Last Updated: April 17, 2026

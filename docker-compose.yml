@@ -1,0 +1,53 @@
+version: "3.9"
+
+services:
+
+  db:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: vit_user
+      POSTGRES_PASSWORD: vit_pass
+      POSTGRES_DB: vit_campus
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vit_user -d vit_campus"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://vit_user:vit_pass@db:5432/vit_campus
+      JWT_SECRET: vit_pune_campusconnect_super_secret_2026
+      JWT_ALGORITHM: HS256
+      JWT_EXPIRE_MINUTES: "1440"
+      ALLOWED_EMAIL_DOMAIN: "@vit.edu"
+      CORS_ORIGINS: "http://localhost,http://localhost:80"
+    volumes:
+      # Mount frontend build output into backend static dir
+      - ./frontend_dist:/app/static:ro
+    ports:
+      - "8000:8000"
+
+  nginx:
+    image: nginx:alpine
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./frontend_dist:/usr/share/nginx/html:ro
+
+volumes:
+  postgres_data:
